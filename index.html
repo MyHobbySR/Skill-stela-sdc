@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Los buses de Santiago en tu IA — skill STELA gratuita</title>
+<meta name="description" content="Descarga gratis el archivo con los buses urbanos de Santiago de Compostela (STELA) y ábrelo en tu IA: Muse, ChatGPT, Claude, Gemini o Grok." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#ffffff; --ink:#191b19; --muted:#454a45; --line:#cfd6cf;
+    --green:#00684f; --green-dark:#00513d; --on-green:#ffffff;
+    --soft:#eef4f0; --focus:#c99a12;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#141714; --ink:#f2f4f2; --muted:#c3c9c3; --line:#3a423a;
+      --green:#2ea37f; --green-dark:#3cb48e; --on-green:#06231a;
+      --soft:#1c2420; --focus:#d9b23a;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+    font-size:19px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 22px 48px}
+  a{color:var(--green-dark);text-underline-offset:3px}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+
+  .blind{background:var(--green);color:var(--on-green)}
+  .blind .wrap{padding-top:14px;padding-bottom:14px;font-weight:700;font-size:1rem}
+  .blind span{font-weight:400;opacity:.92}
+
+  h1{font-size:clamp(2rem,7vw,2.6rem);line-height:1.15;margin:34px 0 12px;letter-spacing:-.01em}
+  .lede{font-size:1.18rem;margin:0;color:var(--muted)}
+  .lede b{color:var(--ink)}
+
+  /* Los dos pasos, bien separados: número, título y un solo botón cada uno */
+  .step{margin-top:40px;padding-top:32px;border-top:3px solid var(--line)}
+  .step-head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+  .num{
+    flex:0 0 auto;width:46px;height:46px;border-radius:50%;
+    background:var(--green);color:var(--on-green);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.45rem;font-weight:700;line-height:1;
+  }
+  h2{font-size:1.55rem;line-height:1.2;margin:0}
+  .step > p{margin:0 0 20px 62px;color:var(--muted)}
+  .step > p b{color:var(--ink)}
+  @media (max-width:480px){ .step > p{margin-left:0} }
+
+  .big-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    width:100%;min-height:76px;padding:18px 24px;
+    border-radius:14px;font-size:1.3rem;font-weight:700;
+    text-align:left;text-decoration:none;
+  }
+  .big-btn small{display:block;font-size:.98rem;font-weight:400;margin-top:3px}
+  .big-btn .icon{font-size:1.6rem;line-height:1;flex:0 0 auto}
+  .btn-download{background:var(--green);color:var(--on-green);border:2px solid var(--green);font-family:inherit}
+  .btn-download:hover{background:var(--green-dark);border-color:var(--green-dark)}
+  .btn-download small{opacity:.92}
+  .btn-choose{background:var(--paper);color:var(--ink);border:3px solid var(--ink)}
+  .btn-choose:hover{background:var(--soft)}
+  .btn-choose small{color:var(--muted)}
+  .btn-choose .icon{transition:transform .15s ease}
+  .btn-choose[aria-expanded="true"] .icon{transform:rotate(180deg)}
+  @media (prefers-reduced-motion: reduce){ .btn-choose .icon{transition:none} }
+
+  /* Opciones de IA, como en PrecioReal: botones apilados, uno por IA */
+  .ai-options{margin-top:14px;display:grid;gap:12px}
+  .ai-options[hidden]{display:none}
+  .ai-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    width:100%;min-height:72px;padding:14px 22px;
+    background:var(--paper);color:var(--ink);
+    border:2px solid var(--line);border-radius:14px;
+    font-size:1.25rem;font-weight:700;text-align:left;text-decoration:none;
+  }
+  .ai-btn:hover{border-color:var(--green);background:var(--soft)}
+  .ai-btn small{display:block;font-size:.98rem;font-weight:400;color:var(--muted);margin-top:2px}
+  .ai-btn .go{flex:0 0 auto;color:var(--green-dark);font-size:1.05rem;white-space:nowrap}
+  .status{min-height:1.55em;margin:14px 0 0;font-weight:700;color:var(--green-dark)}
+
+  footer{margin-top:56px;padding-top:28px;border-top:3px solid var(--line);color:var(--muted);font-size:.98rem}
+  footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<div class="blind"><div class="wrap">STELA <span>· autobuses de Santiago de Compostela</span></div></div>
+
+<main class="wrap">
+  <h1>Los buses de Santiago, en tu IA</h1>
+  <p class="lede">Un archivo gratuito con todas las líneas, paradas y horarios. <b>Descárgalo, elige tu IA y adjúntaselo:</b> a partir de ahí le preguntas como a una persona.</p>
+
+  <section class="step" aria-labelledby="paso1">
+    <div class="step-head">
+      <span class="num" aria-hidden="true">1</span>
+      <h2 id="paso1">Descarga el archivo</h2>
+    </div>
+    <p>Se guarda en tu móvil u ordenador. Es un solo archivo y no cuesta nada.</p>
+    <a class="big-btn btn-download" href="stela-santiago-bus.SKILL.md" download>
+      <span>Descargar el archivo<small>stela-santiago-bus.SKILL.md · 136 KB</small></span>
+      <span class="icon" aria-hidden="true">↓</span></a>
+    <p class="status" id="dl-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="step" aria-labelledby="paso2">
+    <div class="step-head">
+      <span class="num" aria-hidden="true">2</span>
+      <h2 id="paso2">Elige tu IA</h2>
+    </div>
+    <p>El mensaje va escrito o copiado para pegarlo. Solo te queda <b>adjuntar el archivo del paso 1</b> y enviar.</p>
+    <button class="big-btn btn-choose" id="choose" type="button" aria-expanded="false" aria-controls="ai-options">
+      <span>Elegir mi IA<small>Muse, ChatGPT, Claude, Gemini, Grok…</small></span>
+      <span class="icon" aria-hidden="true">▾</span>
+    </button>
+
+    <div class="ai-options" id="ai-options" hidden>
+      <a class="ai-btn ai-open" data-ai="muse" href="https://muse.ai/" target="_blank" rel="noopener">
+        <span>Muse<small>Copia el mensaje y abre Muse: pégalo en la app, la web o WhatsApp, adjunta el archivo y envía.</small></span>
+        <span class="go">Copiar y abrir ↗</span>
+      </a>
+      <a class="ai-btn ai-open" data-ai="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">
+        <span>ChatGPT<small>El mensaje se envía solo: adjunta el archivo en tu siguiente mensaje.</small></span>
+        <span class="go">Abrir ↗</span>
+      </a>
+      <a class="ai-btn ai-open" data-ai="claude" href="https://claude.ai/new" target="_blank" rel="noopener">
+        <span>Claude<small>El mensaje queda escrito: adjunta el archivo y pulsa enviar.</small></span>
+        <span class="go">Abrir ↗</span>
+      </a>
+      <a class="ai-btn ai-open" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">
+        <span>Gemini<small>Copia el mensaje y abre Gemini: pégalo, adjunta el archivo y envía.</small></span>
+        <span class="go">Copiar y abrir ↗</span>
+      </a>
+      <a class="ai-btn ai-open" data-ai="grok" href="https://grok.com/" target="_blank" rel="noopener">
+        <span>Grok<small>El mensaje queda escrito esperando: adjunta el archivo antes de enviarlo.</small></span>
+        <span class="go">Abrir ↗</span>
+      </a>
+      <button class="ai-btn" id="copy-msg" type="button">
+        <span>Otra IA<small>Copilot, DeepSeek, Meta AI… Copia el mensaje, pégalo en tu IA y adjunta el archivo.</small></span>
+        <span class="go">Copiar mensaje</span>
+      </button>
+    </div>
+    <p class="status" id="toast" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer>
+    <p>Son horarios programados, no tiempo real. En festivos y en verano el servicio puede cambiar.</p>
+    <p>Datos de la API oficial de <a href="https://bus.stela.gal" target="_blank" rel="noopener">bus.stela.gal</a>, extraídos el 16/12/2026. Proyecto de un vecino, sin relación oficial con STELA ni con el Concello.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var MESSAGE =
+    "Instálate la skill de autobuses de Santiago de Compostela (red STELA) que te adjunto en el archivo «stela-santiago-bus.SKILL.md».\n\n" +
+    "Actúa como asistente de rutas del autobús urbano de Santiago aplicando esa skill. Sigue sus instrucciones al pie de la letra y usa solo sus datos de líneas, paradas y horarios: no inventes horarios, paradas ni tiempos, y no busques en internet salvo que la skill lo indique.\n\n" +
+    "Si todavía no has recibido el archivo, pídemelo y espera a que te lo adjunte antes de responder ninguna ruta. Si tu aplicación te permite guardar la skill en tu memoria, en un proyecto o como instrucción permanente, hazlo; si no, aplícala durante toda esta conversación.\n\n" +
+    "Cuando la tengas, confírmamelo en una línea y pregúntame de dónde a dónde quiero ir y a qué hora.";
+  var AI_URLS = {
+    muse:    "https://muse.ai/",
+    chatgpt: "https://chatgpt.com/?q=" + encodeURIComponent(MESSAGE),
+    claude:  "https://claude.ai/new?q=" + encodeURIComponent(MESSAGE),
+    gemini:  "https://gemini.google.com/app",
+    grok:    "https://grok.com/?q=" + encodeURIComponent(MESSAGE)
+  };
+  var toast = document.getElementById("toast");
+
+
+
+  var links = document.querySelectorAll(".ai-open");
+  for (var i = 0; i < links.length; i++){
+    var ai = links[i].getAttribute("data-ai");
+    if (AI_URLS[ai]) links[i].href = AI_URLS[ai];
+  }
+
+  var chooseBtn = document.getElementById("choose");
+  var options = document.getElementById("ai-options");
+  chooseBtn.addEventListener("click", function(){
+    var open = chooseBtn.getAttribute("aria-expanded") === "true";
+    chooseBtn.setAttribute("aria-expanded", String(!open));
+    options.hidden = open;
+  });
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand("copy")) resolve(); else reject(new Error("copy")); }
+      catch(e){ reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  var toastTimer = null;
+  function showToast(text){
+    toast.textContent = text;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.textContent = ""; }, 6000);
+  }
+
+  for (var j = 0; j < links.length; j++){
+    links[j].addEventListener("click", function(){
+      var ai = this.getAttribute("data-ai");
+      copyText(MESSAGE).then(function(){
+        if (ai === "muse" || ai === "gemini"){
+          showToast("Mensaje copiado. Pégalo en el chat, adjunta el archivo y envía.");
+        } else {
+          showToast("Mensaje copiado también, por si se pierde. Adjunta el archivo en el chat.");
+        }
+      }, function(){});
+    });
+  }
+  document.getElementById("copy-msg").addEventListener("click", function(){
+    copyText(MESSAGE).then(function(){
+      showToast("Mensaje copiado. Pégalo en tu IA y adjunta el archivo.");
+    }, function(){
+      showToast("No se pudo copiar. Prueba con ChatGPT, Claude o Grok, que lo llevan escrito.");
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

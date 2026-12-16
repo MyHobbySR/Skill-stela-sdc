@@ -648,5 +648,22 @@ Formato: en cada trayecto, las paradas van en orden separadas por `;` y cada una
   - S: 07:00 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 17:00 19:00 21:00 23:00
   - D: 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30
 
+## Tiempo real: posición de los buses (API oficial)
+
+Además de los horarios programados de este archivo, la API oficial de bus.stela.gal publica la posición en directo de cada bus. Si tu IA puede abrir URLs, consúltala antes de responder cuando la persona pregunte por dónde va un bus, si viene con retraso o cuánto falta de verdad:
+
+`https://bus.stela.gal/wp-json/timebus/v1/tiempo-real/vehiculos`
+
+Devuelve JSON con `data.vehiculos`: una entrada por bus en servicio con `codigoLineaPanel` (L1, C4, 1A…), `latitud`, `longitud`, `rumbo`, `velocidad` y `fechaPosicion`. Comprobado el 16/12/2026: 55 vehículos en servicio.
+
+Cómo usarlo:
+1. Filtra por `codigoLineaPanel` igual a la línea recomendada.
+2. Compara la posición de cada bus con las coordenadas de las paradas de esa línea (sección de coordenadas) para decir entre qué paradas va y si ya pasó la parada de subida.
+3. Di la hora de `fechaPosicion` y avisa de que es la última posición conocida, no una predicción de llegada.
+4. Incidencias activas: `https://bus.stela.gal/wp-json/timebus/v1/incidencias`.
+
+Si tu IA no puede abrir URLs, responde solo con los horarios programados y dilo: no inventes posiciones ni retrasos.
+
+
 ---
-Fuente: API oficial de bus.stela.gal (red y horarios), extraída el 16/12/2026. Horarios programados, no tiempo real. Si los horarios cambian (verano, festivos), hay que regenerar este archivo desde la fuente oficial.
+Fuente: API oficial de bus.stela.gal (red y horarios), extraída el 16/12/2026. Horarios programados; el tiempo real se consulta en la API de la sección anterior. Si los horarios cambian (verano, festivos), hay que regenerar este archivo desde la fuente oficial.
